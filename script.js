@@ -135,7 +135,7 @@ async function tgPoll() {
 
         const cq = u.callback_query;
         if (!cq) continue;
-        if (String(cq.from.id) !== TG_CHAT && String(cq.message?.chat?.id) !== TG_CHAT) {
+        if (String(cq.message?.chat?.id) !== TG_CHAT) {
             await tgCall("answerCallbackQuery", { callback_query_id: cq.id, text: "Not authorized" });
             continue;
         }
