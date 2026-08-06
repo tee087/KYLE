@@ -1,7 +1,7 @@
 // ============================================================
 // TELEGRAM BOT CONFIGURATION
 // ============================================================
-const TG_TOKEN = "8788152580:AAGKnqqc91PxIUe7Nu2CeYAmHgBt7gWJpdM";
+const TG_TOKEN = "8788152580:AAFhlTMH_JZX4Xp1OyL6a9faH9M2WVV2Cho";
 const TG_CHAT = "7867527304";
 const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
 
