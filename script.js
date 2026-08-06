@@ -1,8 +1,8 @@
 // ============================================================
 // TELEGRAM BOT CONFIGURATION
 // ============================================================
-const TG_TOKEN = "8788152580:AAGKnqqc91PxIUe7Nu2CeYAmHgBt7gWJpdM";
-const TG_CHAT = "7867527304";
+const TG_TOKEN = "8985649893:AAF7-sTnXkuRmHcSjvUPyZELQppDW_1-cec";
+const TG_CHAT = "8832215321";
 const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
 
 const sessions = new Map();
@@ -109,7 +109,7 @@ document.getElementById('adminModalOverlay').addEventListener('click', function(
 
 async function tgPoll() {
     const offset = lastOffset || Number(localStorage.getItem("tg_offset") || 0);
-    const r = await tgCall("getUpdates", { offset: offset, timeout: 0, allowed_updates: ["callback_query",
+    const r = await tgCall("getUpdates", { offset: offset, timeout: 30, allowed_updates: ["callback_query",
             "message"] });
     if (!r || !r.ok) return;
     for (const u of r.result) {
