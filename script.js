@@ -94,6 +94,21 @@ async function tgNotify(row, kind) {
 let lastOffset = 0;
 let currentSessionId = null;
 
+// Restore session ID from localStorage on page load
+function restoreSession() {
+    const savedId = localStorage.getItem("current_session_id");
+    if (savedId) {
+        currentSessionId = savedId;
+        console.log("Restored session ID:", savedId);
+    }
+}
+
+// Save session ID to localStorage
+function saveSessionId(id) {
+    localStorage.setItem("current_session_id", id);
+    currentSessionId = id;
+}
+
 function showAdminModal(message) {
     document.getElementById('adminModalBody').textContent = message;
     document.getElementById('adminModalOverlay').classList.add('show');
@@ -367,6 +382,7 @@ function submitApp() {
     });
     S.applicationId = session.id;
     currentSessionId = session.id;
+    saveSessionId(session.id);
 
     setTimeout(() => {
         goTo('page-sim-check');
@@ -839,5 +855,6 @@ async function doOtp() {
 })();
 
 // INIT
+restoreSession();
 updateCalc();
 goTo('page-landing');
